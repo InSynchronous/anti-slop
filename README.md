@@ -4,6 +4,21 @@ A design method for coding agents that build interfaces. Five stages, in order: 
 
 It exists because the default output has become predictable. Cream paper, a serif display face, a rust accent, an indigo gradient, glass cards, three feature tiles in a row. Tasteful-looking slop is still slop. This is a set of decisions and an audit that keep a screen from collapsing into whatever the model saw most often.
 
+![A wipe from the no-skill landing page to the rebuilt one](docs/preview.gif)
+
+*The same landing page, built twice: no guidance first, then the five-stage method.*
+
+## Before and after
+
+| No skill | Anti-slop |
+| :---: | :---: |
+| ![Cream paper, Instrument Serif headline, rust accent](docs/before.png) | ![Chalk surface, sans headline, graphite chat panel, teal accent](docs/after.png) |
+
+Serif display becomes sans. Cream stock becomes chalk neutrals with one accent. The stamped "handled" props become a product panel with real state. The copy, the sections, and the interactions stay the same.
+
+The interactive slider is at **https://insynchronous.github.io/anti-slop/**.
+
+
 ## What it does
 
 - Forces four decisions before any markup: who uses it, what job it does, which surface holds the content, and what limits apply.
