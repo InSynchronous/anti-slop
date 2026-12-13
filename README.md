@@ -11,7 +11,7 @@ npx skills add InSynchronous/anti-slop
 One command, one `SKILL.md`, three references. No config.
 
 
-![A wipe from the no-skill landing page to the rebuilt one](docs/preview.gif)
+![The two landing pages split diagonally: cream and Instrument Serif on the left, chalk and sans on the right](docs/preview.png)
 
 *The same landing page, built twice: no guidance first, then the five-stage method.*
 
