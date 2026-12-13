@@ -67,7 +67,14 @@
   .nav-git:hover { background: var(--surface); border-color: rgba(22,25,23,.24); }
 
   /* hero */
-  .hero { padding: 96px 0 64px; border-bottom: 1px solid var(--line-soft); }
+  .hero { padding: 46px 0 40px; border-bottom: 1px solid var(--line-soft); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .hero-copy, .hero-visual { min-width: 0; }
+  .visual-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+  .visual-head .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .install-box { display: flex; align-items: center; gap: 10px; margin-top: 24px; padding: 11px 11px 11px 14px; background: var(--ink); color: #e8ece8; border-radius: 10px; font-family: var(--mono); font-size: 12.5px; overflow-x: auto; }
+  .install-box code { white-space: nowrap; }
+  .install-hint { margin: 9px 0 0; font-size: 12px; color: var(--faint); }
   .kicker {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--mono); font-size: 11px; letter-spacing: .04em;
@@ -76,21 +83,21 @@
   }
   .kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   h1 {
-    margin: 26px 0 0;
-    font-size: clamp(40px, 7.2vw, 84px);
-    line-height: .98;
-    letter-spacing: -.045em;
+    margin: 18px 0 0;
+    font-size: clamp(38px, 4.7vw, 62px);
+    line-height: 1.02;
+    letter-spacing: -.04em;
     font-weight: 680;
-    max-width: 15ch;
+    max-width: 13ch;
     text-wrap: balance;
   }
   h1 em { font-style: normal; color: var(--accent); }
   .lede {
-    margin: 22px 0 0; max-width: 56ch;
-    font-size: clamp(16px, 1.6vw, 19px);
+    margin: 16px 0 0; max-width: 46ch;
+    font-size: 15.5px;
     color: var(--muted); line-height: 1.55; text-wrap: pretty;
   }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 44px; padding: 0 18px; border-radius: 9px;
@@ -102,11 +109,6 @@
   .btn-primary:hover { background: #222724; }
   .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
   .btn-ghost:hover { background: var(--surface); border-color: rgba(22,25,23,.26); }
-  .meta-row {
-    display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 40px;
-    font-family: var(--mono); font-size: 11.5px; color: var(--faint); letter-spacing: .02em;
-  }
-
   /* compare */
   .section { padding: 64px 0; border-bottom: 1px solid var(--line-soft); scroll-margin-top: 64px; }
   .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 26px; flex-wrap: wrap; }
@@ -119,6 +121,7 @@
 
   .compare {
     --pos: 50%;
+    --slant: 6%;
     position: relative;
     aspect-ratio: 1440 / 900;
     border-radius: 14px;
@@ -138,17 +141,20 @@
   }
   .compare .after-layer {
     position: absolute; inset: 0;
-    clip-path: inset(0 0 0 var(--pos));
+    clip-path: polygon(
+      clamp(0%, calc(var(--pos) + var(--slant)), 100%) 0,
+      100% 0,
+      100% 100%,
+      clamp(0%, calc(var(--pos) - var(--slant)), 100%) 100%
+    );
   }
-  .compare .handle {
-    position: absolute; top: 0; bottom: 0; left: var(--pos);
-    width: 2px; background: #f4fbf7;
-    transform: translateX(-1px);
-    box-shadow: 0 0 0 1px rgba(0,0,0,.18);
-    pointer-events: none;
+  .compare .edge {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; overflow: visible;
   }
+  .compare .edge line { stroke: #f4fbf7; stroke-width: 2; }
   .compare .grip {
-    position: absolute; top: 50%; left: 50%;
+    position: absolute; top: 50%; left: var(--pos);
     width: 42px; height: 42px; transform: translate(-50%, -50%);
     border-radius: 50%;
     background: #f4fbf7; color: #121513;
@@ -202,18 +208,7 @@
   .stage h3 { margin: 8px 0 6px; font-size: 16px; letter-spacing: -.01em; }
   .stage p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
 
-  /* install */
-  .install { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: start; }
-  .code {
-    position: relative;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
-    background: var(--ink); color: #e8ece8;
-    border-radius: 12px; padding: 16px 16px 16px 18px;
-    font-family: var(--mono); font-size: 13.5px;
-    overflow-x: auto;
-  }
-  .code code { white-space: nowrap; min-width: 0; }
-  .code :focus-visible { outline-color: #7fd6c8; }
+  /* command */
   .copy {
     margin-left: auto; flex: 0 0 auto;
     min-height: 34px; padding: 0 11px;
@@ -222,11 +217,7 @@
     transition: background-color 120ms linear;
   }
   .copy:hover { background: rgba(255,255,255,.08); }
-  .install-note { margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
-  .file-list { list-style: none; margin: 0; padding: 0; }
-  .file-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; }
-  .file-list li:last-child { border-bottom: 0; }
-  .file-list code { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .install-box :focus-visible { outline-color: #7fd6c8; }
 
   /* footer */
   footer { padding: 34px 0 48px; }
@@ -249,7 +240,8 @@
 
   @media (max-width: 900px) {
     .nav-links { display: none; }
-    .hero { padding: 64px 0 44px; }
+    .hero { padding: 34px 0 30px; }
+    .hero-grid { grid-template-columns: 1fr; }
     .section { padding: 46px 0; }
     .diff { grid-template-columns: 1fr; }
     .diff-col + .diff-col { border-left: 0; border-top: 1px solid var(--line); margin-left: 0; padding-left: 0; padding-top: 22px; margin-top: 8px; }
@@ -260,6 +252,9 @@
     .wrap { padding: 0 18px; }
   }
   @media (max-width: 560px) {
+    .install-box { flex-wrap: wrap; }
+    .install-box code { flex: 1 1 100%; min-width: 0; overflow-x: auto; }
+    .install-box .copy { margin-left: auto; }
     .stages { grid-template-columns: 1fr; }
     .stage { padding-right: 0; border-right: 0; }
     .compare { border-radius: 10px; }
@@ -281,7 +276,6 @@
         <a href="#compare">Compare</a>
         <a href="#changes">What changes</a>
         <a href="#method">Method</a>
-        <a href="#install">Install</a>
       </nav>
       <a class="nav-git" href="https://github.com/InSynchronous/anti-slop" aria-label="Anti-slop on GitHub">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -292,53 +286,51 @@
 
   <main id="top">
     <section class="hero">
-      <div class="wrap">
-        <span class="kicker"><i aria-hidden="true"></i> Skill / v2.0.0</span>
-        <h1>The default look is not a <em>design decision.</em></h1>
-        <p class="lede">Anti-slop is a five-stage method for agents that build interfaces. It replaces the model's favourite costume, cream paper and a serif display, with decisions you can defend: structure from the content, one accent, real states, motion with a budget, and an audit you can run.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#install">Install the skill</a>
-          <a class="btn btn-ghost" href="#compare">See the difference</a>
-        </div>
-        <div class="meta-row">
-          <span>MIT</span>
-          <span>5 stages</span>
-          <span>3 references</span>
-          <span>no runtime</span>
-        </div>
-      </div>
-    </section>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="kicker"><i aria-hidden="true"></i> Skill / v2.0.0</span>
+          <h1>The default look is not a <em>design decision.</em></h1>
+          <p class="lede">A five-stage method for agents that build interfaces. Structure from the content, one accent, real states, and an audit you can run. No cream paper required.</p>
 
-    <section class="section" id="compare">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="step">01 / Compare</span>
-            <h2>Same brief. Two builds.</h2>
-            <p class="section-sub">One agent had no design guidance. The other ran the method. Drag the handle, or use the arrow keys when it has focus.</p>
+          <div class="install-box">
+            <code id="cmd">npx skills add InSynchronous/anti-slop</code>
+            <button class="copy" type="button" id="copy">Copy</button>
           </div>
-          <span class="hint">drag / arrow keys</span>
+          <p class="install-hint">No config. Works with Claude Code, Codex, Cursor, and OpenCode.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/InSynchronous/anti-slop">View the source</a>
+            <a class="btn btn-ghost" href="#method">Read the method</a>
+          </div>
         </div>
 
-        <div class="compare">
-          <img src="before.png" alt="A landing page with a cream paper background, a large Instrument Serif headline, and a rust accent." draggable="false">
-          <div class="after-layer">
-            <img src="after.png" alt="The same landing page rebuilt with a chalk background, a sans-serif headline, a graphite chat panel, and a teal accent." draggable="false">
+        <div class="hero-visual" id="compare">
+          <div class="visual-head">
+            <span class="mono">Before / after</span>
+            <span class="hint">drag or use arrow keys</span>
           </div>
-          <div class="handle" aria-hidden="true">
-            <span class="grip">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3 2 8l4 5M10 3l4 5-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          <div class="compare">
+            <img src="before.png" alt="A landing page with a cream paper background, a large Instrument Serif headline, and a rust accent." draggable="false">
+            <div class="after-layer">
+              <img src="after.png" alt="The same landing page rebuilt with a chalk background, a sans-serif headline, a graphite chat panel, and a teal accent." draggable="false">
+            </div>
+            <svg class="edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line id="edge-line" x1="56" y1="0" x2="44" y2="100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span class="grip" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3 2 8l4 5M10 3l4 5-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
+            <span class="tag before">Before</span>
+            <span class="tag after">After</span>
+            <label class="sr-only" for="compare-range">Reveal the after build</label>
+            <input id="compare-range" type="range" min="4" max="96" value="50" step="1" aria-valuetext="After build 50 percent visible">
           </div>
-          <span class="tag before">Before</span>
-          <span class="tag after">After</span>
-          <label class="sr-only" for="compare-range">Reveal the after build</label>
-          <input id="compare-range" type="range" min="0" max="100" value="50" step="1" aria-valuetext="After build 50 percent visible">
-        </div>
-        <div class="compare-note">
-          <span><b>Before</b> 5,032 lines, Instrument Serif on cream, rust accent.</span>
-          <span><b>After</b> 5,256 lines, sans, graphite, one teal accent.</span>
-          <span class="hint">Same spec, same interactions.</span>
+
+          <div class="compare-note">
+            <span><b>Before</b> serif on cream.</span>
+            <span><b>After</b> sans, graphite, one accent.</span>
+          </div>
         </div>
       </div>
     </section>
@@ -347,7 +339,7 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="step">02 / What changes</span>
+            <span class="step">01 / What changes</span>
             <h2>Taste is a set of decisions.</h2>
           </div>
         </div>
@@ -380,7 +372,7 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="step">03 / Method</span>
+            <span class="step">02 / Method</span>
             <h2>Five stages, in order.</h2>
             <p class="section-sub">Skip one and the screen looks fine but fails somewhere you did not check.</p>
           </div>
@@ -395,32 +387,6 @@
       </div>
     </section>
 
-    <section class="section" id="install">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="step">04 / Install</span>
-            <h2>One file and three references.</h2>
-            <p class="section-sub">No build step, no dependencies, no runtime. Any agent that reads a SKILL.md can use it.</p>
-          </div>
-        </div>
-        <div class="install">
-          <div>
-            <div class="code">
-              <code id="cmd">npx skills add InSynchronous/anti-slop</code>
-              <button class="copy" type="button" id="copy">Copy</button>
-            </div>
-            <p class="install-note">Manual install: clone into <code>~/.config/opencode/skills/anti-slop</code> for OpenCode, <code>~/.claude/skills/anti-slop</code> for Claude Code, or <code>~/.agents/skills/anti-slop</code> for Codex.</p>
-          </div>
-          <ul class="file-list">
-            <li><code>SKILL.md</code><span>The method, five stages, stop condition.</span></li>
-            <li><code>references/states.md</code><span>Every state, empty, loading, failed.</span></li>
-            <li><code>references/type-and-color.md</code><span>Tokens, scale, contrast, dark mode.</span></li>
-            <li><code>references/proof.md</code><span>Audit procedure and severity.</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -440,9 +406,14 @@
 
   const range = document.getElementById('compare-range');
   const compare = range.closest('.compare');
+  const edge = document.getElementById('edge-line');
   const setPos = () => {
-    compare.style.setProperty('--pos', range.value + '%');
-    range.setAttribute('aria-valuetext', 'After build ' + (100 - range.value) + ' percent visible');
+    const p = Number(range.value);
+    const slant = 6;
+    compare.style.setProperty('--pos', p + '%');
+    edge.setAttribute('x1', p + slant);
+    edge.setAttribute('x2', p - slant);
+    range.setAttribute('aria-valuetext', 'After build ' + (100 - p) + ' percent visible');
   };
   range.addEventListener('input', setPos);
   setPos();
