@@ -142,10 +142,10 @@
   .compare .after-layer {
     position: absolute; inset: 0;
     clip-path: polygon(
-      clamp(0%, calc(var(--pos) + var(--slant)), 100%) 0,
+      clamp(0%, calc(var(--pos) - var(--slant)), 100%) 0,
       100% 0,
       100% 100%,
-      clamp(0%, calc(var(--pos) - var(--slant)), 100%) 100%
+      clamp(0%, calc(var(--pos) + var(--slant)), 100%) 100%
     );
   }
   .compare .edge {
@@ -316,7 +316,7 @@
               <img src="after.png" alt="The same landing page rebuilt with a chalk background, a sans-serif headline, a graphite chat panel, and a teal accent." draggable="false">
             </div>
             <svg class="edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line id="edge-line" x1="56" y1="0" x2="44" y2="100" vector-effect="non-scaling-stroke"/>
+              <line id="edge-line" x1="44" y1="0" x2="56" y2="100" vector-effect="non-scaling-stroke"/>
             </svg>
             <span class="grip" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3 2 8l4 5M10 3l4 5-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -411,8 +411,8 @@
     const p = Number(range.value);
     const slant = 6;
     compare.style.setProperty('--pos', p + '%');
-    edge.setAttribute('x1', p + slant);
-    edge.setAttribute('x2', p - slant);
+    edge.setAttribute('x1', p - slant);
+    edge.setAttribute('x2', p + slant);
     range.setAttribute('aria-valuetext', 'After build ' + (100 - p) + ' percent visible');
   };
   range.addEventListener('input', setPos);
