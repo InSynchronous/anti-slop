@@ -4,6 +4,13 @@ A design method for coding agents that build interfaces. Five stages, in order: 
 
 It exists because the default output has become predictable. Cream paper, a serif display face, a rust accent, an indigo gradient, glass cards, three feature tiles in a row. Tasteful-looking slop is still slop. This is a set of decisions and an audit that keep a screen from collapsing into whatever the model saw most often.
 
+```sh
+npx skills add InSynchronous/anti-slop
+```
+
+One command, one `SKILL.md`, three references. No config.
+
+
 ![A wipe from the no-skill landing page to the rebuilt one](docs/preview.gif)
 
 *The same landing page, built twice: no guidance first, then the five-stage method.*
