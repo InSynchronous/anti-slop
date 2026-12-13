@@ -119,68 +119,16 @@
     color: var(--faint); text-transform: uppercase;
   }
 
-  .compare {
-    --pos: 50%;
-    --slant: 6%;
-    position: relative;
-    aspect-ratio: 1440 / 900;
+  .compare-media {
+    margin: 0;
+    border: 1px solid var(--line);
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid var(--line);
     background: #0d0f0e;
     box-shadow: 0 1px 2px rgba(22,25,23,.06), 0 24px 60px -34px rgba(22,25,23,.45);
-    isolation: isolate;
-    touch-action: pan-y;
   }
-  .compare img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: top center;
-    display: block;
-    user-select: none; -webkit-user-drag: none;
-  }
-  .compare .after-layer {
-    position: absolute; inset: 0;
-    clip-path: polygon(
-      clamp(0%, calc(var(--pos) - var(--slant)), 100%) 0,
-      100% 0,
-      100% 100%,
-      clamp(0%, calc(var(--pos) + var(--slant)), 100%) 100%
-    );
-  }
-  .compare .edge {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; overflow: visible;
-  }
-  .compare .edge line { stroke: #f4fbf7; stroke-width: 2; }
-  .compare .grip {
-    position: absolute; top: 50%; left: var(--pos);
-    width: 42px; height: 42px; transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: #f4fbf7; color: #121513;
-    border: 1px solid rgba(0,0,0,.16);
-    box-shadow: 0 6px 18px -6px rgba(0,0,0,.5);
-    display: grid; place-items: center;
-  }
-  .compare:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .compare .tag {
-    position: absolute; bottom: 14px;
-    font-family: var(--mono); font-size: 11px; letter-spacing: .04em;
-    text-transform: uppercase;
-    background: rgba(13,15,14,.82); color: #eef2ee;
-    padding: 5px 9px; border-radius: 6px;
-    pointer-events: none;
-  }
-  .compare .tag.before { left: 14px; }
-  .compare .tag.after { right: 14px; }
-  .compare input[type="range"] {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    margin: 0; opacity: 0; cursor: ew-resize;
-    -webkit-appearance: none; appearance: none;
-    background: transparent;
-  }
-  .compare input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; }
-  .compare input[type="range"]::-moz-range-thumb { width: 42px; height: 42px; border: 0; }
+  .compare-media img { display: block; width: 100%; height: auto; }
+
   .compare-note {
     display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between;
     margin-top: 14px; font-size: 13px; color: var(--muted);
@@ -202,8 +150,9 @@
 
   /* stages */
   .stages { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
-  .stage { padding: 20px 18px 24px 0; border-right: 1px solid var(--line-soft); }
-  .stage:last-child { border-right: 0; }
+  .stage { padding: 20px 18px 24px; border-right: 1px solid var(--line-soft); }
+  .stage:first-child { padding-left: 0; }
+  .stage:last-child { border-right: 0; padding-right: 0; }
   .stage .n { font-family: var(--mono); font-size: 11px; color: var(--accent); }
   .stage h3 { margin: 8px 0 6px; font-size: 16px; letter-spacing: -.01em; }
   .stage p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
@@ -247,6 +196,7 @@
     .diff-col + .diff-col { border-left: 0; border-top: 1px solid var(--line); margin-left: 0; padding-left: 0; padding-top: 22px; margin-top: 8px; }
     .stages { grid-template-columns: 1fr 1fr; }
     .stage { border-bottom: 1px solid var(--line-soft); }
+    .stage:nth-child(2n+1) { padding-left: 0; }
     .stage:nth-child(2n) { border-right: 0; padding-right: 0; }
     .install { grid-template-columns: 1fr; }
     .wrap { padding: 0 18px; }
@@ -256,7 +206,7 @@
     .install-box code { flex: 1 1 100%; min-width: 0; overflow-x: auto; }
     .install-box .copy { margin-left: auto; }
     .stages { grid-template-columns: 1fr; }
-    .stage { padding-right: 0; border-right: 0; }
+    .stage { padding-left: 0; padding-right: 0; border-right: 0; }
     .compare { border-radius: 10px; }
     .compare .tag { font-size: 10px; bottom: 10px; }
     .nav-git span { display: none; }
@@ -307,25 +257,12 @@
         <div class="hero-visual" id="compare">
           <div class="visual-head">
             <span class="mono">Before / after</span>
-            <span class="hint">drag or use arrow keys</span>
+            <span class="hint">same brief, two builds</span>
           </div>
 
-          <div class="compare">
-            <img src="before.png" alt="A landing page with a cream paper background, a large Instrument Serif headline, and a rust accent." draggable="false">
-            <div class="after-layer">
-              <img src="after.png" alt="The same landing page rebuilt with a chalk background, a sans-serif headline on the right, a graphite chat panel on the left, and a teal accent." draggable="false">
-            </div>
-            <svg class="edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line id="edge-line" x1="44" y1="0" x2="56" y2="100" vector-effect="non-scaling-stroke"/>
-            </svg>
-            <span class="grip" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3 2 8l4 5M10 3l4 5-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="tag before">Before</span>
-            <span class="tag after">After</span>
-            <label class="sr-only" for="compare-range">Reveal the after build</label>
-            <input id="compare-range" type="range" min="4" max="96" value="50" step="1" aria-valuetext="After build 50 percent visible">
-          </div>
+          <figure class="compare-media">
+            <img src="preview.gif" alt="A looping wipe between the two landing pages: cream paper and Instrument Serif first, then chalk and sans with the chat panel on the left.">
+          </figure>
 
           <div class="compare-note">
             <span><b>Before</b> serif on cream.</span>
@@ -404,19 +341,6 @@
   document.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const range = document.getElementById('compare-range');
-  const compare = range.closest('.compare');
-  const edge = document.getElementById('edge-line');
-  const setPos = () => {
-    const p = Number(range.value);
-    const slant = 6;
-    compare.style.setProperty('--pos', p + '%');
-    edge.setAttribute('x1', p - slant);
-    edge.setAttribute('x2', p + slant);
-    range.setAttribute('aria-valuetext', 'After build ' + (100 - p) + ' percent visible');
-  };
-  range.addEventListener('input', setPos);
-  setPos();
 
   const toast = document.getElementById('toast');
   let toastTimer;
