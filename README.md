@@ -19,7 +19,7 @@ One command, one `SKILL.md`, three references. No config.
 
 | No skill | Anti-slop |
 | :---: | :---: |
-| ![Cream paper, Instrument Serif headline, rust accent](docs/before.png) | ![Chalk surface, sans headline, graphite chat panel, teal accent](docs/after.png) |
+| ![Cream paper, Instrument Serif headline, rust accent](docs/before.png) | ![Chalk surface, sans headline on the right, graphite chat panel on the left, teal accent](docs/after.png) |
 
 Serif display becomes sans. Cream stock becomes chalk neutrals with one accent. The stamped "handled" props become a product panel with real state. The copy, the sections, and the interactions stay the same.
 
