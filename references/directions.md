@@ -2,15 +2,6 @@
 
 Five directions, one per build. Do not blend them.
 
-## Editorial
-
-- Type: Instrument Serif for display, Instrument Sans for text. Serif at 48 to 96px, tight tracking, line height near 1.
-- Palette: paper `#f2eee4`, ink `#14120e`, muted `#6d655a`, rule `rgba(20,18,14,.18)`, accent `#b23a1f`.
-- Shape: 0 to 2px radii. Hairline rules instead of cards. No shadows.
-- Layout: wide margins, asymmetric headline, numbers set in the serif, captions in mono.
-- Motion: 200 to 240ms fades. Nothing bounces.
-- Avoid: dashboards made of cards, glass, cream paired with cool grey, a serif at body size.
-
 ## Neutral
 
 - Type: one sans across the product (Instrument Sans, Inter Tight, or the system stack). Mono only for labels and data.
@@ -46,6 +37,15 @@ Five directions, one per build. Do not blend them.
 - Layout: visible grid, oversized headline 64 to 120px, raw structure left exposed.
 - Motion: 80 to 120ms, or none.
 - Avoid: random rotation, fake xerox textures, more than one accent, jokes instead of hierarchy.
+
+## Editorial
+
+- Type: Instrument Serif for display, Instrument Sans for text. Serif at 48 to 96px, tight tracking, line height near 1.
+- Palette: paper `#f2eee4`, ink `#14120e`, muted `#6d655a`, rule `rgba(20,18,14,.18)`, accent `#b23a1f`.
+- Shape: 0 to 2px radii. Hairline rules instead of cards. No shadows.
+- Layout: wide margins, asymmetric headline, numbers set in the serif, captions in mono.
+- Motion: 200 to 240ms fades. Nothing bounces.
+- Avoid: dashboards made of cards, glass, cream paired with cool grey, a serif at body size.
 
 ## Switching cost
 

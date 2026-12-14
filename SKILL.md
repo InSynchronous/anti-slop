@@ -17,11 +17,11 @@ Do not pick a direction in silence. Ask four questions in one short message, the
 
 1. What is it, and who uses it? One sentence.
 2. Which direction? Name one of five:
-   - Editorial: serif display, paper surface, one ink accent.
    - Neutral: one sans, chalk or white, one cool accent.
    - Playful: heavy grotesk, rounded shapes, two bright accents.
    - Dark tool: sans plus mono labels, graphite, one signal accent.
    - Brutal: grotesk or mono, huge type, black and white plus one electric accent.
+   - Editorial: serif display, paper surface, one ink accent.
 3. Density: airy, standard, or dense.
 4. Anything fixed: brand colour, typeface, platform, existing components.
 
