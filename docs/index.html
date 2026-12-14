@@ -157,6 +157,13 @@
   .stage h3 { margin: 8px 0 6px; font-size: 16px; letter-spacing: -.01em; }
   .stage p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
 
+  /* directions */
+  .directions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .directions figure { margin: 0; }
+  .directions img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .directions figcaption { margin-top: 9px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .directions figcaption b { display: block; color: var(--ink); font-weight: 600; }
+
   /* command */
   .copy {
     margin-left: auto; flex: 0 0 auto;
@@ -195,6 +202,7 @@
     .diff { grid-template-columns: 1fr; }
     .diff-col + .diff-col { border-left: 0; border-top: 1px solid var(--line); margin-left: 0; padding-left: 0; padding-top: 22px; margin-top: 8px; }
     .stages { grid-template-columns: 1fr 1fr; }
+    .directions { grid-template-columns: 1fr 1fr; }
     .stage { border-bottom: 1px solid var(--line-soft); }
     .stage:nth-child(2n+1) { padding-left: 0; }
     .stage:nth-child(2n) { border-right: 0; padding-right: 0; }
@@ -206,6 +214,7 @@
     .install-box code { flex: 1 1 100%; min-width: 0; overflow-x: auto; }
     .install-box .copy { margin-left: auto; }
     .stages { grid-template-columns: 1fr; }
+    .directions { grid-template-columns: 1fr; }
     .stage { padding-left: 0; padding-right: 0; border-right: 0; }
     .compare { border-radius: 10px; }
     .compare .tag { font-size: 10px; bottom: 10px; }
@@ -226,6 +235,7 @@
         <a href="#compare">Compare</a>
         <a href="#changes">What changes</a>
         <a href="#method">Method</a>
+        <a href="#directions">Directions</a>
       </nav>
       <a class="nav-git" href="https://github.com/InSynchronous/anti-slop" aria-label="Anti-slop on GitHub">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -320,6 +330,40 @@
           <div class="stage"><span class="n">03</span><h3>Finish</h3><p>Tokens, type, space, surface, optical alignment, dark mode.</p></div>
           <div class="stage"><span class="n">04</span><h3>Feel</h3><p>States, durations, curves, keyboard, perceived speed.</p></div>
           <div class="stage"><span class="n">05</span><h3>Proof</h3><p>Contrast, focus, targets, semantics, widths, console. Measure it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="directions">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="step">03 / Directions</span>
+            <h2>Five ways in.</h2>
+            <p class="section-sub">The skill asks which one before it writes markup. Same copy, five treatments.</p>
+          </div>
+        </div>
+        <div class="directions">
+          <figure>
+            <img src="styles/editorial.png" alt="Editorial specimen: cream paper, Instrument Serif headline, rust accent.">
+            <figcaption><b>Editorial</b>Serif display, paper, ink accent.</figcaption>
+          </figure>
+          <figure>
+            <img src="styles/neutral.png" alt="Neutral specimen: chalk surface, sans headline, teal accent, product panel.">
+            <figcaption><b>Neutral</b>One sans, chalk, cool accent.</figcaption>
+          </figure>
+          <figure>
+            <img src="styles/playful.png" alt="Playful specimen: butter background, coral and cobalt shapes, heavy grotesk, rounded corners.">
+            <figcaption><b>Playful</b>Heavy grotesk, rounded, two bright accents.</figcaption>
+          </figure>
+          <figure>
+            <img src="styles/dark.png" alt="Dark tool specimen: graphite background, mint accent, mono labels, dense layout.">
+            <figcaption><b>Dark tool</b>Sans plus mono, graphite, signal accent.</figcaption>
+          </figure>
+          <figure>
+            <img src="styles/brutal.png" alt="Brutal specimen: white and black with electric blue, oversized headline, hard borders.">
+            <figcaption><b>Brutal</b>Huge type, hard borders, one electric accent.</figcaption>
+          </figure>
         </div>
       </div>
     </section>

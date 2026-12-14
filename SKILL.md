@@ -1,21 +1,40 @@
 ---
 name: anti-slop
-description: "Anti-slop design method for product interfaces: a five-stage pass (Frame, Form, Finish, Feel, Proof) that blocks the default model look (cream paper, serif display, indigo gradients, glass cards, three feature tiles) and ships an accessible, finished screen. Use when building, redesigning, or reviewing a screen, dashboard, feed, form, settings page, or app shell. Covers framing, hierarchy, type, color, spacing, surfaces, component states, motion, keyboard behavior, responsive layout, and an evidence-based audit. Not for backend-only tasks."
-version: 2.0.0
+description: "Anti-slop design method that asks for a direction first (editorial, neutral, playful, dark tool, or brutal), then builds and audits product interfaces in five stages: Frame, Form, Finish, Feel, Proof. Use when building, redesigning, or reviewing a screen, dashboard, feed, form, settings page, or app shell. Covers framing, hierarchy, type, color, spacing, surfaces, component states, motion, keyboard behavior, responsive layout, and an evidence-based audit. Not for backend-only tasks."
+version: 2.1.0
 license: MIT
 ---
 
-# Anti-slop
+# Superskill
 
 Five stages: Frame, Form, Finish, Feel, Proof. Work them in order. Most interface work fails at Frame or Feel, and no amount of CSS rescues either.
 
 Use this when a screen has to be built or fixed and "looks fine" is not the bar.
 
+## Stage 0: Ask
+
+Do not pick a direction in silence. Ask four questions in one short message, then wait:
+
+1. What is it, and who uses it? One sentence.
+2. Which direction? Name one of five:
+   - Editorial: serif display, paper surface, one ink accent.
+   - Neutral: one sans, chalk or white, one cool accent.
+   - Playful: heavy grotesk, rounded shapes, two bright accents.
+   - Dark tool: sans plus mono labels, graphite, one signal accent.
+   - Brutal: grotesk or mono, huge type, black and white plus one electric accent.
+3. Density: airy, standard, or dense.
+4. Anything fixed: brand colour, typeface, platform, existing components.
+
+If the answer is "you decide", propose three directions in one line each, choose one, and say why. With no answer at all, default to Neutral, standard density, one accent.
+
+Never mix two directions. A serif belongs to Editorial, a dark panel to Dark tool. Pick one and commit.
+
 ## Stage 1: Frame
 
-Write four lines at the top of the file before touching markup:
+Write five lines at the top of the file before touching markup:
 
 ```
+direction: <editorial | neutral | playful | dark tool | brutal>
 who:     <the person using this, and how often>
 job:     <the single task this screen exists for>
 surface: <list | table | board | form | reading page | canvas>
@@ -27,7 +46,7 @@ Rules:
 - One screen, one job. If the job needs a sentence with "and" in it, you are building two screens.
 - Use the brand you were given. With no brand, use a neutral system and one functional accent. Do not invent a client, and do not decorate to make up for a missing decision.
 - Pick the cheapest surface that holds the content. A feed is a list. Comparison is a table. State is a board. Input is a form. A card is a container, not a layout.
-- Product UI starts with a sans. A serif display face is an editorial choice and reads as costume on a dashboard.
+- The direction is settled. Do not drift into a different one halfway through styling.
 - If the thing is a tool, it should look like something a person uses for eight hours without noticing it.
 
 Redesign if three of these are true:
@@ -157,6 +176,7 @@ Ship when the screen answers three questions in one glance: what is this, what m
 
 ## Files
 
+- `references/directions.md`: type, palette, shape, and motion recipes for the five directions.
 - `references/states.md`: every component state, plus empty, loading, and failed.
 - `references/type-and-color.md`: tokens, scale, contrast pairs, dark mode.
 - `references/proof.md`: the audit procedure, console snippets, and severity.

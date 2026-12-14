@@ -1,6 +1,6 @@
 # anti-slop
 
-A design method for coding agents that build interfaces. Five stages, in order: **Frame, Form, Finish, Feel, Proof**.
+A design method for coding agents that build interfaces. It asks for a direction first, then works in five stages: **Frame, Form, Finish, Feel, Proof**.
 
 It exists because the default output has become predictable. Cream paper, a serif display face, a rust accent, an indigo gradient, glass cards, three feature tiles in a row. Tasteful-looking slop is still slop. This is a set of decisions and an audit that keep a screen from collapsing into whatever the model saw most often.
 
@@ -8,7 +8,7 @@ It exists because the default output has become predictable. Cream paper, a seri
 npx skills add InSynchronous/anti-slop
 ```
 
-One command, one `SKILL.md`, three references. No config.
+One command, one `SKILL.md`, four references. No config.
 
 
 ![The two landing pages split diagonally: cream and Instrument Serif on the left, chalk and sans on the right](docs/preview.png)
@@ -21,11 +21,24 @@ Live demo: **https://insynchronous.github.io/anti-slop/**
 
 ## What it does
 
-- Forces four decisions before any markup: who uses it, what job it does, which surface holds the content, and what limits apply.
+- Asks four questions before any markup: what it is, which direction, how dense, and what is fixed.
+- Forces the constraints: who uses it, what job it does, which surface holds the content, and what limits apply.
 - Picks structure from the content instead of reaching for a card grid.
 - Sets tokens, type, spacing, surfaces, and dark mode with concrete values.
 - Specifies component states, motion, and keyboard behavior with real durations and curves.
 - Ends with an audit you can run: contrast, focus targets, semantics, widths, reduced motion, console.
+
+## Directions
+
+The first question is direction. Same copy, five treatments:
+
+| Direction | Preview |
+| :--- | :--- |
+| **Editorial**<br>Serif display, paper surface, one ink accent. For publishing, culture, food. | ![Editorial specimen](docs/styles/editorial.png) |
+| **Neutral**<br>One sans, chalk surface, one cool accent. For tools, dashboards, SaaS. | ![Neutral specimen](docs/styles/neutral.png) |
+| **Playful**<br>Heavy grotesk, rounded shapes, two bright accents. For consumer, education, social. | ![Playful specimen](docs/styles/playful.png) |
+| **Dark tool**<br>Sans plus mono labels, graphite, one signal accent. For dev tools, monitoring, trading. | ![Dark tool specimen](docs/styles/dark.png) |
+| **Brutal**<br>Huge type, black and white, one electric accent. For portfolios, events, manifestos. | ![Brutal specimen](docs/styles/brutal.png) |
 
 ## Install
 
@@ -52,7 +65,8 @@ Any agent that reads a `SKILL.md` can use it. The file is plain Markdown with no
 
 ## Files
 
-- `SKILL.md` — the method: Frame, Form, Finish, Feel, Proof, plus the stop condition.
+- `SKILL.md` — the method: Ask, Frame, Form, Finish, Feel, Proof, plus the stop condition.
+- `references/directions.md` — type, palette, shape, and motion recipes for the five directions.
 - `references/states.md` — component states, empty/loading/failed, dark mode.
 - `references/type-and-color.md` — tokens, type scale, contrast pairs, dark theme mapping.
 - `references/proof.md` — the audit procedure with console snippets and severity levels.
