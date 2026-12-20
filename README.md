@@ -37,7 +37,7 @@ The first question is direction. Same copy, six treatments:
 | **Neutral**<br>One sans, chalk surface, one cool accent. For tools, dashboards, SaaS. | ![Neutral specimen](docs/styles/neutral.png) |
 | **Playful**<br>Heavy grotesk, rounded shapes, two bright accents. For consumer, education, social. | ![Playful specimen](docs/styles/playful.png) |
 | **Dark tool**<br>Sans plus mono labels, graphite, one signal accent. For dev tools, monitoring, trading. | ![Dark tool specimen](docs/styles/dark.png) |
-| **Obsidian**<br>Near-black canvas, tight white sans, pill buttons, one indigo accent, soft glow. For AI tools, developer products, premium SaaS. | ![Obsidian specimen](docs/styles/obsidian.png) |
+| **Obsidian**<br>Near-black canvas, tight white sans, pill buttons, mono palette, soft white glow. For AI tools, developer products, premium SaaS. | ![Obsidian specimen](docs/styles/obsidian.png) |
 | **Brutal**<br>Huge type, black and white, one electric accent. For portfolios, events, manifestos. | ![Brutal specimen](docs/styles/brutal.png) |
 | **Editorial**<br>Serif display, paper surface, one ink accent. For publishing, culture, food. | ![Editorial specimen](docs/styles/editorial.png) |
 
@@ -67,7 +67,7 @@ Any agent that reads a `SKILL.md` can use it. The file is plain Markdown with no
 ## Files
 
 - `SKILL.md` — the method: Ask, Frame, Form, Finish, Feel, Proof, plus the stop condition.
-- `references/directions.md` — type, palette, shape, and motion recipes for the five directions.
+- `references/directions.md` — type, palette, shape, and motion recipes for the six directions.
 - `references/states.md` — component states, empty/loading/failed, dark mode.
 - `references/type-and-color.md` — tokens, type scale, contrast pairs, dark theme mapping.
 - `references/proof.md` — the audit procedure with console snippets and severity levels.

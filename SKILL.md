@@ -20,7 +20,7 @@ Do not pick a direction in silence. Ask four questions in one short message, the
    - Neutral: one sans, chalk or white, one cool accent.
    - Playful: heavy grotesk, rounded shapes, two bright accents.
    - Dark tool: sans plus mono labels, graphite, one signal accent.
-   - Obsidian: near-black canvas, tight white sans, pill buttons, one indigo accent, soft glow.
+   - Obsidian: near-black canvas, mono white type, pill buttons, soft white glow.
    - Brutal: grotesk or mono, huge type, black and white plus one electric accent.
    - Editorial: serif display, paper surface, one ink accent.
 3. Density: airy, standard, or dense.
@@ -177,7 +177,7 @@ Ship when the screen answers three questions in one glance: what is this, what m
 
 ## Files
 
-- `references/directions.md`: type, palette, shape, and motion recipes for the five directions.
+- `references/directions.md`: type, palette, shape, and motion recipes for the six directions.
 - `references/states.md`: every component state, plus empty, loading, and failed.
 - `references/type-and-color.md`: tokens, scale, contrast pairs, dark mode.
 - `references/proof.md`: the audit procedure, console snippets, and severity.
