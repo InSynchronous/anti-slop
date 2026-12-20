@@ -1,6 +1,6 @@
 # Directions
 
-Five directions, one per build. Do not blend them.
+Six directions, one per build. Do not blend them.
 
 ## Neutral
 
@@ -28,6 +28,15 @@ Five directions, one per build. Do not blend them.
 - Layout: dense rows, 40 to 48px, mono numerals, keyboard hints that actually work.
 - Motion: 100 to 160ms, close to linear.
 - Avoid: neon glow, purple, glass, a dark theme with pure white text.
+
+## Obsidian
+
+- Type: Inter Tight or Inter at 500 to 600 for display, tracking -0.03 to -0.04em. Inter for text. Mono only for tiny labels.
+- Palette: canvas `#090a0b`, panel `#101114`, raised `#191b20`, line `rgba(255,255,255,.09)`, text `#f7f8f8`, muted `#8a8f98`, faint `#5f6570`, accent `#5e6ad2`, glow `rgba(94,106,210,.30)`.
+- Shape: pill buttons at 999px, panels at 12 to 14px, 1px hairlines, one soft radial glow behind the product. No heavy shadows.
+- Layout: large left-aligned headline with tight tracking, generous space, a product panel on a lit floor, a white primary pill and a translucent secondary.
+- Motion: 120 to 180ms, opacity and a 2px rise. Fast, no bounce, no parallax.
+- Avoid: purple gradients across the whole page, glow on every section, neon, more than one accent, copying Linear's logo or copy.
 
 ## Brutal
 

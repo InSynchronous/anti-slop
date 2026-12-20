@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-description: "Anti-slop design method that asks for a direction first (editorial, neutral, playful, dark tool, or brutal), then builds and audits product interfaces in five stages: Frame, Form, Finish, Feel, Proof. Use when building, redesigning, or reviewing a screen, dashboard, feed, form, settings page, or app shell. Covers framing, hierarchy, type, color, spacing, surfaces, component states, motion, keyboard behavior, responsive layout, and an evidence-based audit. Not for backend-only tasks."
+description: "Anti-slop design method that asks for a direction first (editorial, neutral, playful, dark tool, obsidian, or brutal), then builds and audits product interfaces in five stages: Frame, Form, Finish, Feel, Proof. Use when building, redesigning, or reviewing a screen, dashboard, feed, form, settings page, or app shell. Covers framing, hierarchy, type, color, spacing, surfaces, component states, motion, keyboard behavior, responsive layout, and an evidence-based audit. Not for backend-only tasks."
 version: 2.1.0
 license: MIT
 ---
@@ -16,10 +16,11 @@ Use this when a screen has to be built or fixed and "looks fine" is not the bar.
 Do not pick a direction in silence. Ask four questions in one short message, then wait:
 
 1. What is it, and who uses it? One sentence.
-2. Which direction? Name one of five:
+2. Which direction? Name one of six:
    - Neutral: one sans, chalk or white, one cool accent.
    - Playful: heavy grotesk, rounded shapes, two bright accents.
    - Dark tool: sans plus mono labels, graphite, one signal accent.
+   - Obsidian: near-black canvas, tight white sans, pill buttons, one indigo accent, soft glow.
    - Brutal: grotesk or mono, huge type, black and white plus one electric accent.
    - Editorial: serif display, paper surface, one ink accent.
 3. Density: airy, standard, or dense.
@@ -34,7 +35,7 @@ Never mix two directions. A serif belongs to Editorial, a dark panel to Dark too
 Write five lines at the top of the file before touching markup:
 
 ```
-direction: <editorial | neutral | playful | dark tool | brutal>
+direction: <editorial | neutral | playful | dark tool | obsidian | brutal>
 who:     <the person using this, and how often>
 job:     <the single task this screen exists for>
 surface: <list | table | board | form | reading page | canvas>

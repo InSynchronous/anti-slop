@@ -30,13 +30,14 @@ Live demo: **https://insynchronous.github.io/anti-slop/**
 
 ## Directions
 
-The first question is direction. Same copy, five treatments:
+The first question is direction. Same copy, six treatments:
 
 | Direction | Preview |
 | :--- | :--- |
 | **Neutral**<br>One sans, chalk surface, one cool accent. For tools, dashboards, SaaS. | ![Neutral specimen](docs/styles/neutral.png) |
 | **Playful**<br>Heavy grotesk, rounded shapes, two bright accents. For consumer, education, social. | ![Playful specimen](docs/styles/playful.png) |
 | **Dark tool**<br>Sans plus mono labels, graphite, one signal accent. For dev tools, monitoring, trading. | ![Dark tool specimen](docs/styles/dark.png) |
+| **Obsidian**<br>Near-black canvas, tight white sans, pill buttons, one indigo accent, soft glow. For AI tools, developer products, premium SaaS. | ![Obsidian specimen](docs/styles/obsidian.png) |
 | **Brutal**<br>Huge type, black and white, one electric accent. For portfolios, events, manifestos. | ![Brutal specimen](docs/styles/brutal.png) |
 | **Editorial**<br>Serif display, paper surface, one ink accent. For publishing, culture, food. | ![Editorial specimen](docs/styles/editorial.png) |
 
